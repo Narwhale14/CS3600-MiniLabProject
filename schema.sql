@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS shortlink;
+USE shortlink;
+
 CREATE USER IF NOT EXISTS 'shortlink'@'localhost' IDENTIFIED BY 'shortlink';
 GRANT ALL ON shortlink.* TO 'shortlink'@'localhost';
 
