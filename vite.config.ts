@@ -9,7 +9,7 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8000',
-        changeOrigin: true
+        changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, '/app')
       },
       '^/(?!api(?:/|$)|login/?$|signup/?$|links/?$|profile/?$)[A-Za-z0-9_-]{1,24}/?(?:\\?.*)?$': {
