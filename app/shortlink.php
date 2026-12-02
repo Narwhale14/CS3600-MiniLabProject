@@ -164,5 +164,6 @@ try {
     });
 } catch(PDOException $e) {
     if($e->getCode() !== '23000') throw $e;
-    fail('Already taken', 409);
+    $field = preg_match("/for key '(?:\\w+\\.)?(\\w+)'/", $e->getMessage(), $m) ? $m[1] : null;
+    respond(['error' => $field ? ucfirst($field) . ' already taken' : 'Already taken', 'field' => $field], 409);
 }

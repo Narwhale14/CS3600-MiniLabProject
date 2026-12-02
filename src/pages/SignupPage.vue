@@ -19,8 +19,11 @@ async function submit() {
   if(Object.values(errors).some(error => error)) return;
 
   const data = await api('signup', { username: username.value.trim(), email: email.value.trim(), password: password.value });
-  errors.username = data.error ?? '';
-  if(data.error) return;
+  if(data.error) {
+    if(data.field === 'email') errors.email = data.error;
+    else errors.username = data.error;
+    return;
+  }
 
   loggedIn.value = true;
   router.push('/');
